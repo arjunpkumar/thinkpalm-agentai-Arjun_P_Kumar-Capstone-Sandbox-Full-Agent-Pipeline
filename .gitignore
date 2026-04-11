@@ -2,6 +2,10 @@
 __pycache__/
 *.py[codz]
 *$py.class
+.env
+*.pyc
+venv/
+.streamlit/
 
 # C extensions
 *.so
