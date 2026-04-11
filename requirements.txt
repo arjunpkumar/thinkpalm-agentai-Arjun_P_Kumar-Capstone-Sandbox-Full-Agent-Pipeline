@@ -5,3 +5,4 @@ PyGithub
 streamlit
 python-dotenv
 fpdf
+pytest
