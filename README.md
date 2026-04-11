@@ -18,7 +18,7 @@ Persistent Memory: Uses a thread-based memory buffer to ensure the Auditor under
 🛠️ Tech Stack
 Orchestration: LangChain / LangGraph
 
-LLMs: OpenAI GPT-4o or Claude 3.5 Sonnet
+* **LLM:** openai/gpt-oss-120b:free (via OpenRouter)
 
 Interface: Streamlit (Web UI)
 
@@ -47,8 +47,8 @@ OpenAI or Anthropic API Key
 
 2. Installation
    Bash
-   git clone https://github.com/your-username/ai-arch-reviewer.git
-   cd ai-arch-reviewer
+   git clone https://github.com/arjunpkumar/thinkpalm-agentai-Arjun_P_Kumar-Capstone-Sandbox-Full-Agent-Pipeline.git
+   cd thinkpalm-agentai-Arjun_P_Kumar-Capstone-Sandbox-Full-Agent-Pipeline
    pip install -r requirements.txt
 3. Configuration
    Create a .env file in the root directory:
