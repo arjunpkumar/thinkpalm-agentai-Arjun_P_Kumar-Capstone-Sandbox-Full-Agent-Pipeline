@@ -1,6 +1,7 @@
 import streamlit as st
 import os
 from dotenv import load_dotenv
+import uuid
 from src.graph import create_graph
 from src.utils.pdf_generator import generate_pdf
 
@@ -27,6 +28,17 @@ st.markdown("""
     """, unsafe_allow_html=True)
 
 def main():
+
+    # --- 1. INITIALIZE ALL STATE KEYS FIRST ---
+    if "thread_id" not in st.session_state:
+        st.session_state.thread_id = str(uuid.uuid4())
+
+    if "analysis_done" not in st.session_state:
+        st.session_state.analysis_done = False
+
+    if "final_output" not in st.session_state:
+        st.session_state.final_output = None
+
     st.title("🏗️ Flutter AI Architecture Assistant")
     st.subheader("Agentic Code Reviewer for Professional Flutter Repositories")
 
@@ -62,6 +74,7 @@ def main():
             return
 
         try:
+            config = {"configurable": {"thread_id": st.session_state.thread_id}}
             with st.status("🕵️ Agents are collaborating...", expanded=True) as status:
                 initial_state = {
                     "repo_url": repo_url,
@@ -74,7 +87,7 @@ def main():
                 app = create_graph()
 
                 # Stream the events from LangGraph to show "live" collaboration
-                for event in app.stream(initial_state):
+                for event in app.stream(initial_state, config=config):
                     for node_name, output in event.items():
                         st.write(f"### 🤖 Agent: {node_name.upper()}")
                         if "messages" in output:
@@ -84,7 +97,7 @@ def main():
                                     st.write(f"✔️ {msg}")
 
                 # Capture and store final state in Session State
-                st.session_state.final_output = app.invoke(initial_state)
+                st.session_state.final_output = app.invoke(initial_state, config=config)
                 st.session_state.analysis_done = True
                 status.update(label="✅ Analysis Complete!", state="complete", expanded=False)
 

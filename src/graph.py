@@ -2,6 +2,7 @@ from langgraph.graph import StateGraph, END
 from src.state import AgentState
 from src.agents.navigator import Navigator
 from src.agents.auditor import Auditor
+from langgraph.checkpoint.memory import MemorySaver
 
 def create_graph():
     # 1. Initialize our specialized Flutter agents
@@ -24,5 +25,7 @@ def create_graph():
     workflow.add_edge("navigator", "auditor")
     workflow.add_edge("auditor", END)
 
+    memory = MemorySaver()
+
     # 5. Compile the graph into a runnable application
-    return workflow.compile()
+    return workflow.compile(checkpointer=memory)
