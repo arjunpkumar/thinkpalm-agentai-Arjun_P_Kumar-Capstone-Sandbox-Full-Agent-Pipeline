@@ -97,3 +97,6 @@ OPENAI_API_KEY=your_openai_key
       <p align="center">
          <img src="screenshots/12.png" width="800" alt="FullAgentPipeline">
       </p>
+      <p align="center">
+         <img src="screenshots/13.png" width="800" alt="FullAgentPipeline">
+      </p>  
